@@ -6,6 +6,7 @@ export default function MainContent() {
       <section className="hero">
         <h1>Welcome to MySite</h1>
         <p>A simple website built with React.</p>
+       
         <Button text="Click Me" onClick={() => alert('Hello!')} />
       </section>
 

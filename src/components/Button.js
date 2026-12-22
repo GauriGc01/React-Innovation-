@@ -1,11 +1,9 @@
 import React from 'react';
 
-function Button() {
+export default function Button({ text = 'Click Me', onClick }) {
   return (
-    <button onClick={() => alert('Welcome to React!')}>
-      Click Me
+    <button type="button" onClick={onClick}>
+      {text}
     </button>
   );
 }
-
-export default Button;
