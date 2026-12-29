@@ -44,14 +44,18 @@
 //   );
 // }
 
-// // task: open daraz and create the product card component with image, name, price, and description.
-// Use the map function to display multiple products. Minimum 10 products.
+// // // task: open daraz and create the product card component with image, name, price, and description.
+// // Use the map function to display multiple products. Minimum 10 products.
 import React from "react";
+import { useState } from "react";
+import SelectedProduct from "./SelectedProduct";
 
 export default function Product() {
-  let products = [
+  const [selectedProduct, setSelectedProduct] = useState(null);
+
+  const products = [
     {
-      name: "Truepower Instant Electric Water Heating Tap With Led Teamprature Display Hot And Cold",
+      name: "Truepower Instant Electric Water Heating Tap With Led Teamperature Display Hot And Cold",
       Price: 1787,
       oldPrice: 2000,
       discount: "-11%",
@@ -149,62 +153,83 @@ export default function Product() {
   ];
 
   return (
-    <div
-      style={{
-        display: "flex",
-        justifyContent: "space-evenly",
-        flexWrap: "wrap",
-        gap: "12px",
-        padding: "16px",
-        backgroundColor: "#f5f5f5",
-      }}
-    >
-      {products.map((product) => (
-        <div
-          style={{
-            width: "200px",
-            backgroundColor: "#fff",
-            padding: "8px",
-          }}
-        >
-          <img
-            src={product.image}
-            alt={product.name}
-            style={{ width: "100%", height: "190px", objectFit: "contain" }}
-          />
-          <h3
+    <>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-evenly",
+          flexWrap: "wrap",
+          gap: "12px",
+          padding: "16px",
+          backgroundColor: "#f5f5f5",
+        }}
+      >
+        {products.map((product) => (
+          <div
             style={{
-              fontSize: "13px",
-              fontWeight: "normal",
-              margin: "8px 0 4px",
-              display: "-webkit-box",
-              WebkitLineClamp: 2,
-              WebkitBoxOrient: "vertical",
-              overflow: "hidden",
+              width: "200px",
+              backgroundColor: "#fff",
+              padding: "8px",
             }}
           >
-            {product.name}
-          </h3>
-          <p style={{ color: "#f85606", fontWeight: "bold", margin: "4px 0" }}>
-            Rs.{product.Price.toLocaleString()}
-          </p>
-          <p style={{ margin: 0, fontSize: "12px" }}>
-            <s style={{ color: "#999" }}>
-              Rs.{product.oldPrice.toLocaleString()}
-            </s>{" "}
-            <span
+            <div>
+            <img
+              src={product.image}
+              alt={product.name}
+              style={{ width: "100%", height: "190px", objectFit: "contain" }}
+            />
+            <h3
               style={{
-                backgroundColor: "#333",
-                color: "#fff",
-                padding: "1px 4px",
-                borderRadius: "2px",
+                fontSize: "13px",
+                fontWeight: "normal",
+                margin: "8px 0 4px",
+                display: "-webkit-box",
+                WebkitLineClamp: 2,
+                WebkitBoxOrient: "vertical",
+                overflow: "hidden",
               }}
             >
-              {product.discount}
-            </span>
-          </p>
-        </div>
-      ))}
-    </div>
+              {product.name}
+            </h3>
+            <p
+              style={{ color: "#f85606", fontWeight: "bold", margin: "4px 0" }}
+            >
+              Rs.{product.Price.toLocaleString()}
+            </p>
+            <p style={{ margin: 0, fontSize: "12px" }}>
+              <s style={{ color: "#999" }}>
+                Rs.{product.oldPrice.toLocaleString()}
+              </s>{" "}
+              <span
+                style={{
+                  backgroundColor: "#333",
+                  color: "#fff",
+                  padding: "1px 4px",
+                  borderRadius: "2px",
+                }}
+              >
+                {product.discount}
+              </span>
+            </p>
+            </div>
+            <button
+              onClick={() => setSelectedProduct(product)}
+            >
+              View Detail
+            </button>
+          </div>
+        ))}
+      </div>
+      {selectedProduct && (
+        <SelectedProduct
+          product={selectedProduct}
+          closePopup={() => setSelectedProduct(null)}
+        />
+      )}
+    </>
   );
 }
+
+// task: implement a popup for daraz like we did today.
+// also implement if there's a popup and we touch it anywhere in the screen it should close the popup.
+//  also implement a close button in the popup which will close the popup.
