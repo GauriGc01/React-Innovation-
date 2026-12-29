@@ -1,3 +1,5 @@
+// rfc for functional component its a shortcut for react functional component
+
 // // // import React from 'react'
 // // // import './App.css'
 // // // import Header from './Header'
@@ -52,7 +54,12 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 import Student from './Student';
 import { BrowserRouter, Route, Routes} from 'react-router-dom';
+import Daraz from './Daraz';
 import Product from './Product';
+import DetailPage from './DetailPage';
+import Rendering from './Rendering';
+import State from './State';
+import Popup from './Popup';
 
 
 export default function App() {
@@ -60,8 +67,14 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         {/* <Route path="/" element={<Header />} /> */}
+         <Route path="/daraz" element={<Daraz />} />
         <Route path="/" element={<Product />} />
         <Route path="/home" element={<Footer />}  />
+        <Route path = "/detail-page" element = {<DetailPage/>}/>
+        <Route path = "/render" element = {<Rendering/>}/>
+        <Route path = "/state" element = {<State/>}/>
+        <Route path = "/pop" element = {<Popup/>}/>
+        
       </Routes>
     </BrowserRouter>
   );
